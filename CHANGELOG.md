@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.1 - 2026-11-28
+
+- fix(stable_ts): follow-ups to the script-alignment review (faster-whisper floor, 0.02 s boundary, lone surrogates, alignment validation) (#77) (6187c87)
+
 ## 0.16.0 - 2026-11-27
 
 - feat: script alignment with stable-ts (engine stable_ts, ADR-052, roadmap step 8) (#76) (63331aa)
