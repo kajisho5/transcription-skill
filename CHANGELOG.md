@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.2 - 2026-11-30
+
+- Build(deps): Bump release-drafter/release-drafter from 7.10.0 to 7.11.0 (#71) (56950aa)
+- Build(deps): Bump release-drafter/release-drafter/autolabeler (#70) (dd632e2)
+- Build(deps): Bump softprops/action-gh-release from 3.0.3 to 3.0.4 (#60) (c102681)
+
 ## 0.16.1 - 2026-11-28
 
 - fix(stable_ts): follow-ups to the script-alignment review (faster-whisper floor, 0.02 s boundary, lone surrogates, alignment validation) (#77) (6187c87)
