@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.3 - 2026-12-22
+
+- fix: engine-wide language refusals name the model's languages (#80) (83c25cd)
+
 ## 0.16.2 - 2026-11-30
 
 - Build(deps): Bump release-drafter/release-drafter from 7.10.0 to 7.11.0 (#71) (56950aa)
