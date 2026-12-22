@@ -1483,6 +1483,20 @@ class ModelLanguageServiceTests(unittest.TestCase):
         self.assertEqual(self.engine.calls, [])
         self.assertFalse(os.path.isdir(os.path.join(self.ws, "tmp")) and os.listdir(os.path.join(self.ws, "tmp")))
 
+    def test_engine_wide_refusals_name_the_models_languages_too(self):
+        # a language the engine does not know, and an engine that detects none: refused before the per-model check
+        with self.assertRaises(TranscriptionError) as cm:
+            self.svc.dry_run(self.req(language="de"))
+        self.assertEqual((cm.exception.code, cm.exception.details), ("INVALID_INPUT", {"supported_count": 2, "model": "base", "supported": ["en"]}))
+        with unittest.mock.patch.object(self.engine, "supports_language_detection", return_value=False):
+            with self.assertRaises(TranscriptionError) as cm:
+                self.svc.dry_run(self.req(language=None))
+            self.assertEqual((cm.exception.code, cm.exception.details),
+                             ("INVALID_INPUT", {"engine": "fake", "reason": "language_detection_unsupported", "model": "base", "supported": ["en"]}))
+            with self.assertRaises(TranscriptionError) as cm:                     # a model without a limit: as before
+                self.svc.dry_run(self.req(model="fake-model", language=None))
+            self.assertEqual(cm.exception.details, {"engine": "fake", "reason": "language_detection_unsupported"})
+
     def test_the_models_language_and_unconstrained_models_run_as_before(self):
         doc = self.svc.transcribe(self.req(language="en"))["transcript"]
         self.assertEqual((doc["language"], doc["language_source"]), ("en", "requested"))

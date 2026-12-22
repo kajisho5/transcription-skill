@@ -91,17 +91,20 @@ class TranscriptionService:
         if not engine.available():
             raise TranscriptionError("ENGINE_UNAVAILABLE", engine.unavailable_reason() or f"engine {engine.id} unavailable",
                                      {"engine": engine.id, "reason": "engine_not_installed"})
+        # the engine-wide refusals name the model's own languages too, when it has a limit (ADR-040)
+        model_languages = engine.model_languages(req.model)
+        model_limit = {} if model_languages is None else {"model": req.model, "supported": list(model_languages)}
         if req.language is not None and req.language not in engine.supported_languages:
             raise TranscriptionError("INVALID_INPUT", f"language {req.language!r} is not supported by engine {engine.id}",
-                                     {"supported_count": len(engine.supported_languages)})
+                                     {"supported_count": len(engine.supported_languages), **model_limit})
         if req.word_timestamps and not engine.supports_word_timestamps():
             raise TranscriptionError("INVALID_INPUT", f"engine {engine.id} does not provide word timestamps",
                                      {"engine": engine.id, "reason": "word_timestamps_unsupported"})
         if req.language is None and not engine.supports_language_detection():
             raise TranscriptionError("INVALID_INPUT", f"engine {engine.id} cannot detect the language; pass 'language' explicitly",
-                                     {"engine": engine.id, "reason": "language_detection_unsupported"})
+                                     {"engine": engine.id, "reason": "language_detection_unsupported", **model_limit})
         # a model limited to some languages (an English-only checkpoint, one model of speechcpp), before any audio work (ADR-040)
-        refuse_model_language(engine.id, req.model, req.language, engine.model_languages(req.model))
+        refuse_model_language(engine.id, req.model, req.language, model_languages)
         if req.vocabulary is not None and not engine.supports_vocabulary():
             raise TranscriptionError("INVALID_INPUT", f"engine {engine.id} does not take a custom vocabulary; use an engine with the "
                                      f"custom_vocabulary capability, or initial_prompt for a faster_whisper vocabulary hint",
