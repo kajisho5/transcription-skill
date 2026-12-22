@@ -114,9 +114,10 @@ never "fix" the transcript text yourself when the user asked for the transcript.
   Without `--language` it detects the language but reports no probability, so the transcript says `unknown`: pass
   `--language` when the user knows it. `MODEL_MISSING` names the `models pull` command; the user runs it once, online.
 - A model can know fewer languages than its engine: `INVALID_INPUT` with `reason: language_unsupported` and
-  `details.supported` means pick a model from that list or another model; `reason: language_detection_unsupported`
-  with `details.model` means that model needs `--language`. `parakeet-tdt-0.6b-v3` only checks `--language`: it writes
-  the language it hears, so ask the user which language is spoken rather than guessing.
+  `details.supported` (the languages `details.model` knows) means pass a language from that list or pick another model;
+  `reason: language_detection_unsupported` with `details.model` means that model needs `--language`.
+  `parakeet-tdt-0.6b-v3` only checks `--language`: it writes the language it hears, so ask the user which language is
+  spoken rather than guessing.
 - The parakeet models (`parakeet-tdt-0.6b-v3`, `parakeet-tdt_ctc-0.6b-ja`) are CC-BY-4.0: whoever redistributes their
   weights credits NVIDIA. Every other model's licence (all allow commercial use; `distil-large-v3.5` is MIT) is in
   docs/engines.md.
